@@ -945,6 +945,7 @@ body.SwitchMode .view-btn.active {
         padding-right: 0;
     }
 
+
     .is-list-view .card {
         padding: 6px 10px;
     }
@@ -1153,7 +1154,8 @@ body.SwitchMode .card:hover .card-glow-backdrop {
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #c084fc; /* Ungu cerah penanda kolaborasi */
+    color: #c084fc;
+    /* Ungu cerah penanda kolaborasi */
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     margin-top: 2px;
     padding-top: 1px;
