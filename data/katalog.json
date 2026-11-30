@@ -1,5 +1,16 @@
 [
   {
+    "title": "Kagami Tatari (2026)",
+    "url": "/series/kagami-tatari.html",
+    "category": "series",
+    "status": "ongoing",
+    "thumbnail": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNnWyLoLt26eNP1cv9cGE5xefUj7JrD5tUfgN3xfQvZrKgkBK8iT8uzeTYXGSCThwlw01JFKMtqUZMz1hLW-e7RyfXAsKFPjINxyueMB1QYRdIqut2AtlQyRBWykpWbpareB6nrxe0zUX1Z8lXBiXui3-D776KOJ5_aYX99ifRqglrlEx5GvzvVldSVdY/s1600/kagami-tatari.webp",
+    "alt": "Kagami Tatari",
+    "badgeTop": "Series",
+    "badgeBottom": "On Going",
+    "episodes": 1
+  },
+  {
     "title": "Izayoi Zenbou (2026)",
     "url": "/series/izayoi-zenbou.html",
     "category": "series",
@@ -9,7 +20,8 @@
     "badgeTop": "Series",
     "badgeBottom": "On Going",
     "collab": true,
-    "episodes": 2
+    "episodes": 2,
+    "teks": "Kolaborasi Pyosub"
   },
   {
     "title": "Dekiai Kareshi no Tsukurikata (2026)",

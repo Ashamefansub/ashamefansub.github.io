@@ -105,6 +105,13 @@ window.CAST_DATA = {
         "Yamashita Eiku",
         "Kinoshita Haruka"
     ],
+    "kagami-tatari": [
+        "Sonoda Aika",
+        "Mashiho",
+        "Kuromi Hikari",
+        "Tashima Meru",
+        "Kato Reiko"
+    ],
     "karada-sagashi-the-last-night": [
         "Hashimoto Kanna",
         "Maeda Gordon",

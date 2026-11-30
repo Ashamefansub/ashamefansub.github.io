@@ -61,7 +61,7 @@
             }
 
             html += `
-                <article class="card" data-category="${escapeHtml(item.category)}" data-status="${escapeHtml(item.status)}">
+                <article class="card" ${item.teks ? `title="${escapeHtml(item.teks)}"` : ''} data-category="${escapeHtml(item.category)}" data-status="${escapeHtml(item.status)}">
                     <a href="${escapeHtml(item.url)}">
                         <div class="card-thumbnail-container">
                             <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.alt || item.title)}" loading="lazy">
