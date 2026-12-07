@@ -57,6 +57,10 @@ chatButton.addEventListener('click', () => {
 
     chatButton.setAttribute('aria-expanded', String(isOpen));
     chatWindow.setAttribute('aria-hidden', String(!isOpen));
+
+    if (isOpen) {
+        chatButton.classList.remove('has-unread');
+    }
 });
 
 chatClose.addEventListener('click', () => {
@@ -64,6 +68,17 @@ chatClose.addEventListener('click', () => {
 
     chatButton.setAttribute('aria-expanded', 'false');
     chatWindow.setAttribute('aria-hidden', 'true');
+});
+
+document.addEventListener('keydown', event => {
+    if (
+        event.key === 'Escape' &&
+        chatWindow.classList.contains('is-open')
+    ) {
+        chatWindow.classList.remove('is-open');
+        chatButton.setAttribute('aria-expanded', 'false');
+        chatWindow.setAttribute('aria-hidden', 'true');
+    }
 });
 
 
@@ -238,6 +253,81 @@ async function updateReplyQuote(messageElement, message) {
 // 7. MENAMPILKAN PESAN
 // ========================================
 
+function formatMessageTime(createdAt) {
+    const date = new Date(createdAt);
+    const now = new Date();
+
+    const timeText = date.toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+    });
+
+    const startOfToday = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
+    );
+    const startOfDate = new Date(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate()
+    );
+    const diffDays = Math.round(
+        (startOfToday - startOfDate) / (1000 * 60 * 60 * 24)
+    );
+
+    if (diffDays === 0) {
+        return `Hari ini, ${timeText}`;
+    }
+
+    if (diffDays === 1) {
+        return `Kemarin, ${timeText}`;
+    }
+
+    const dateText = date.toLocaleDateString('id-ID', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+    });
+
+    return `${dateText}, ${timeText}`;
+}
+
+function appendMessageText(container, text, allowLinks) {
+    if (!allowLinks) {
+        container.textContent = text;
+        return;
+    }
+
+    const urlPattern = /(https?:\/\/[^\s]+)/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = urlPattern.exec(text)) !== null) {
+        if (match.index > lastIndex) {
+            container.appendChild(
+                document.createTextNode(text.slice(lastIndex, match.index))
+            );
+        }
+
+        const link = document.createElement('a');
+        link.href = match[0];
+        link.textContent = match[0];
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'ashame-chat-link';
+        container.appendChild(link);
+
+        lastIndex = urlPattern.lastIndex;
+    }
+
+    if (lastIndex < text.length) {
+        container.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+}
+
 function renderMessage(message) {
     const messageId = String(message.id);
     messageCache.set(messageId, message);
@@ -252,6 +342,9 @@ function renderMessage(message) {
     const messageElement = document.createElement('div');
 
     messageElement.className = 'ashame-chat-message';
+    if (message.is_admin) {
+        messageElement.classList.add('is-admin');
+    }
     messageElement.dataset.messageId = messageId;
 
     // Nama pengirim.
@@ -260,6 +353,14 @@ function renderMessage(message) {
     usernameElement.className = 'ashame-chat-username';
     usernameElement.textContent = message.username;
 
+    if (message.is_admin) {
+        const adminBadge = document.createElement('span');
+
+        adminBadge.className = 'ashame-chat-admin-badge';
+        adminBadge.textContent = 'Admin';
+        usernameElement.appendChild(adminBadge);
+    }
+
     // Kutipan jika pesan merupakan balasan.
     const replyQuote = createReplyQuote(message);
 
@@ -267,19 +368,13 @@ function renderMessage(message) {
     const textElement = document.createElement('div');
 
     textElement.className = 'ashame-chat-text';
-    textElement.textContent = message.message;
+    appendMessageText(textElement, message.message, Boolean(message.is_admin));
 
     // Waktu pesan.
     const timeElement = document.createElement('div');
 
     timeElement.className = 'ashame-chat-time';
-
-    timeElement.textContent = new Date(
-        message.created_at
-    ).toLocaleTimeString('id-ID', {
-        hour: '2-digit',
-        minute: '2-digit'
-    });
+    timeElement.textContent = formatMessageTime(message.created_at);
 
     // Tombol Reply.
     const replyButton = document.createElement('button');
@@ -331,7 +426,8 @@ async function loadMessages() {
             username,
             message,
             created_at,
-            reply_to_id
+            reply_to_id,
+            is_admin
         `)
         .order('created_at', { ascending: false })
         .limit(50);
@@ -387,12 +483,15 @@ chatForm.addEventListener('submit', async event => {
 
     chatStatus.textContent = 'Mengirim pesan...';
 
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+
     const newMessage = {
         username,
         message,
         reply_to_id: selectedReply
             ? selectedReply.id
-            : null
+            : null,
+        is_admin: Boolean(sessionData?.session)
     };
 
     const { error } = await supabaseClient
@@ -440,6 +539,10 @@ supabaseClient
 
                 chatMessages.scrollTop =
                     chatMessages.scrollHeight;
+
+                if (!chatWindow.classList.contains('is-open')) {
+                    chatButton.classList.add('has-unread');
+                }
             }
         }
     )

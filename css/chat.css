@@ -20,6 +20,18 @@
     transform: scale(1.08);
 }
 
+#ashame-chat-button.has-unread::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ef4444;
+    border: 2px solid var(--bg-color, #000);
+}
+
 /* Chat Window */
 #ashame-chat-window {
     position: fixed;
@@ -27,20 +39,30 @@
     bottom: 94px;
     width: 340px;
     height: 460px;
-    display: none;
+    display: flex;
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--border-color, #ddd);
     border-radius: 16px;
-    background: var(--bg-color, #000);
+    background: color-mix(in srgb, var(--bg-color, #000) 78%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     color: var(--text-primary, #ededed);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
     z-index: 9999;
     font-family: inherit;
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
 #ashame-chat-window.is-open {
-    display: flex;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+    pointer-events: auto;
 }
 
 /* Chat Header */
@@ -72,21 +94,77 @@
     overflow-y: auto;
     padding: 12px;
     overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+#ashame-chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+#ashame-chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#ashame-chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+}
+
+#ashame-chat-messages::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.55);
+}
+
+@keyframes ashameChatFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .ashame-chat-message {
     margin-bottom: 10px;
-    padding: 4x 6px;
-    border-radius: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
     background: var(--surface-color, #0f0f12);
-    margin-right: 30px;
+    margin-right: 24px;
+    animation: ashameChatFadeIn 0.18s ease;
+}
+
+.ashame-chat-link {
+    color: var(--accent-blue, #4285f4);
+    text-decoration: underline;
+    word-break: break-all;
+}
+
+.ashame-chat-message.is-admin {
+    border-left: 3px solid var(--accent-blue, #4285f4);
 }
 
 .ashame-chat-username {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 4px;
     font-size: 12px;
     font-weight: 700;
     color: var(--accent-blue, #4285f4);
+}
+
+.ashame-chat-admin-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--accent-blue, #4285f4);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
 .ashame-chat-text {

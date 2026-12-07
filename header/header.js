@@ -304,6 +304,31 @@
                     }
                 });
             }
+
+            // Shortcut keyboard '/' untuk fokus ke pencarian, 'Escape' untuk keluar
+            if (!document.body.dataset.searchShortcutAttached) {
+                document.body.dataset.searchShortcutAttached = "true";
+                document.addEventListener("keydown", (e) => {
+                    const active = document.activeElement;
+                    const isTyping = active && (
+                        active.tagName === "INPUT" ||
+                        active.tagName === "TEXTAREA" ||
+                        active.tagName === "SELECT" ||
+                        active.isContentEditable
+                    );
+
+                    if (e.key === "/" && !isTyping && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                        e.preventDefault();
+                        const input = document.getElementById("headerSearchInput");
+                        if (input) {
+                            input.focus();
+                            input.select();
+                        }
+                    } else if (e.key === "Escape" && active && active.id === "headerSearchInput") {
+                        active.blur();
+                    }
+                });
+            }
         }
 
         // Dukungan pencarian lewat URL param (misal dari halaman lain: index.html?q=keyword)
