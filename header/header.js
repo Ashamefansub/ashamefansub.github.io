@@ -573,3 +573,44 @@
         });
     }
 })();
+
+// Smooth Fade-In untuk gambar thumbnail
+(function () {
+    const SELECTOR = '.hero-thumbnail-wrap img, .card-thumbnail-container img, .sakamichi-poster-col img';
+
+    function handleImage(img) {
+        if (img.dataset.fadeBound) return;
+        img.dataset.fadeBound = '1';
+
+        const markLoaded = () => img.classList.add('is-loaded');
+
+        if (img.complete && img.naturalWidth > 0) {
+            markLoaded();
+        } else {
+            img.addEventListener('load', markLoaded, { once: true });
+            img.addEventListener('error', markLoaded, { once: true });
+        }
+    }
+
+    function scanImages(root = document) {
+        root.querySelectorAll(SELECTOR).forEach(handleImage);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => scanImages());
+    } else {
+        scanImages();
+    }
+
+    const observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+            for (const node of m.addedNodes) {
+                if (node.nodeType !== 1) continue;
+                if (node.matches && node.matches(SELECTOR)) handleImage(node);
+                if (node.querySelectorAll) scanImages(node);
+            }
+        }
+    });
+
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+})();

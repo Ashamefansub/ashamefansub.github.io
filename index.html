@@ -210,8 +210,10 @@
         </div>
 
         <form id="ashame-chat-form" class="ashame-chat-form">
-            <input id="ashame-chat-username" type="text" maxlength="30" placeholder="Nama panggilan"
-                autocomplete="nickname" required>
+            <input id="ashame-chat-username" type="text" maxlength="30" placeholder="Username" autocomplete="nickname"
+                title="Isi nama panggilan yang bener njir, kalau nggak dihapus"
+                oninvalid="this.setCustomValidity('Isi nama panggilan yang bener njir, kalau nggak dihapus')"
+                oninput="this.setCustomValidity('')" required>
 
             <!-- Panel kutipan pesan yang akan dibalas -->
             <div id="ashame-chat-reply-preview" hidden>
@@ -228,7 +230,9 @@
 
             <div class="ashame-chat-input-row">
                 <input id="ashame-chat-input" type="text" maxlength="500" placeholder="Tulis pesan..."
-                    autocomplete="off" required>
+                    title="Tulis yang mau disampaikan"
+                    oninvalid="this.setCustomValidity('Tulis yang mau disampaikan')"
+                    oninput="this.setCustomValidity('')" autocomplete="off" required>
 
                 <button id="ashame-chat-send" type="submit">
                     Kirim
