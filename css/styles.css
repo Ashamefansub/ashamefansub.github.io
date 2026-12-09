@@ -210,6 +210,48 @@ input {
     top: -110px;
 }
 
+@property --header-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from var(--header-angle),
+        transparent 0%,
+        transparent 55%,
+        #7c2482 72%,
+        #b44fc4 82%,
+        #7c2482 92%,
+        transparent 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    animation: headerBorderSpin 6s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes headerBorderSpin {
+    to {
+        --header-angle: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header::before {
+        animation: none;
+    }
+}
+
 /* Brand Logo */
 .logo-container {
     display: flex;
@@ -2626,4 +2668,56 @@ body.SwitchMode .card:hover .card-title {
         grid-template-columns: 1fr;
         gap: 28px;
     }
+}
+
+/* ========================================================
+   ✨ Skeleton Shimmer Placeholder untuk Thumbnail Gambar
+   ======================================================== */
+@keyframes ashameShimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.hero-thumbnail-wrap,
+.card-thumbnail-container,
+.sakamichi-poster-col {
+    background-color: #141416;
+    background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.06) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: ashameShimmer 1.6s ease-in-out infinite;
+}
+
+body.SwitchMode .hero-thumbnail-wrap,
+body.SwitchMode .card-thumbnail-container,
+body.SwitchMode .sakamichi-poster-col {
+    background-color: #e2e8f0;
+    background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+}
+
+/* Smooth Fade-In saat gambar selesai dimuat */
+.hero-thumbnail-wrap img,
+.card-thumbnail-container img,
+.sakamichi-poster-col img {
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hero-thumbnail-wrap img.is-loaded,
+.card-thumbnail-container img.is-loaded,
+.sakamichi-poster-col img.is-loaded {
+    opacity: 1;
 }
