@@ -2580,7 +2580,7 @@ body.SwitchMode .sakamichi-group-badge.badge-sakurazaka {
 
 .kotak-konten .card:hover,
 .kotak-konten-beranda .card:hover {
-    transform: translateY(-4px);
+    transform: perspective(800px) rotateX(3deg) rotateY(-3deg) translateY(-6px);
     box-shadow: none;
     border-color: transparent;
 }
@@ -2597,6 +2597,13 @@ body.SwitchMode .sakamichi-group-badge.badge-sakurazaka {
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     margin-bottom: 12px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.kotak-konten .card:hover .card-thumbnail-container,
+.kotak-konten-beranda .card:hover .card-thumbnail-container {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(14, 165, 233, 0.22);
 }
 
 .kotak-konten .card-thumbnail-container img,
