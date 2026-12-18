@@ -2,6 +2,15 @@
    🌸 Ashame Fansub — Sub-Page & Detail Styling
    ======================================================== */
 
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.25s;
+}
+
 @font-face {
     font-family: 'UD Digi Kyokasho NP-B';
     src: url('/font/UD Digi Kyokasho NP-B.woff2') format('woff2');
