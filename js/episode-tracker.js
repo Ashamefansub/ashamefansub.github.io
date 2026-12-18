@@ -43,8 +43,25 @@
         }
 
         function updateUI() {
+            const buttonsArray = Array.from(episodeButtons);
+            const lastIndex = trackedData.last
+                ? buttonsArray.findIndex(btn => btn.textContent.trim() === trackedData.last)
+                : -1;
+
+            let nextEpisodeBtn = null;
+            if (lastIndex !== -1) {
+                for (let i = lastIndex + 1; i < buttonsArray.length; i++) {
+                    const epText = buttonsArray[i].textContent.trim();
+                    if (!trackedData.episodes.includes(epText)) {
+                        nextEpisodeBtn = buttonsArray[i];
+                        break;
+                    }
+                }
+            }
+
             // Update tampilan setiap tombol episode
-            episodeButtons.forEach(btn => {
+            buttonsArray.forEach(btn => {
+                btn.classList.remove('is-next-episode');
                 const epText = btn.textContent.trim();
                 const parentLink = btn.closest('a');
                 const isFinal = (parentLink && parentLink.getAttribute('title') && parentLink.getAttribute('title').toLowerCase().includes('final')) ||
@@ -58,6 +75,9 @@
                     if (parentLink) parentLink.setAttribute('title', fullTitle);
                 } else {
                     btn.classList.remove('is-downloaded');
+                    if (btn === nextEpisodeBtn) {
+                        btn.classList.add('is-next-episode');
+                    }
                     btn.setAttribute('title', baseLabel);
                     if (parentLink) parentLink.setAttribute('title', baseLabel);
                 }

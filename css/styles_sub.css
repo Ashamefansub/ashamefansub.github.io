@@ -2,6 +2,15 @@
    🌸 Ashame Fansub — Sub-Page & Detail Styling
    ======================================================== */
 
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.25s;
+}
+
 @font-face {
     font-family: 'UD Digi Kyokasho NP-B';
     src: url('/font/UD Digi Kyokasho NP-B.woff2') format('woff2');
@@ -351,14 +360,20 @@ body.SwitchMode .cinema-trailer-header {
     padding: 12px 28px;
     border-radius: var(--radius-full);
     cursor: pointer;
-    transition: all var(--transition-smooth);
+    box-shadow: 4px 4px 0 var(--border-color);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .button-info:hover {
     border-color: var(--accent-blue);
     color: var(--accent-blue);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(14, 165, 233, 0.2);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #0284c7;
+}
+
+.button-info:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #0284c7;
 }
 
 .button-share {
@@ -374,14 +389,20 @@ body.SwitchMode .cinema-trailer-header {
     padding: 12px 26px;
     border-radius: var(--radius-full);
     cursor: pointer;
-    transition: all var(--transition-smooth);
+    box-shadow: 4px 4px 0 var(--border-color);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .button-share:hover {
     border-color: var(--accent-purple, #8b5cf6);
     color: var(--accent-purple, #8b5cf6);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.25);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #7c3aed;
+}
+
+.button-share:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #7c3aed;
 }
 
 .button-share svg {
@@ -406,7 +427,8 @@ body.SwitchMode .cinema-trailer-header {
     padding: 12px 26px;
     border-radius: var(--radius-full);
     cursor: pointer;
-    transition: all var(--transition-smooth);
+    box-shadow: 4px 4px 0 var(--border-color);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.2s ease, color 0.2s ease;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -414,8 +436,13 @@ body.SwitchMode .cinema-trailer-header {
 .button-tutorial:hover {
     border-color: #ec4899;
     color: #ec4899;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.25);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #db2777;
+}
+
+.button-tutorial:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #db2777;
 }
 
 .button-tutorial svg {
@@ -514,15 +541,37 @@ body.SwitchMode .button-share:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--transition-smooth);
+    box-shadow: 4px 4px 0 var(--border-color);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-download-series:hover {
     background: var(--accent-blue);
     color: #ffffff;
     border-color: var(--accent-blue);
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #0284c7;
+}
+
+.btn-download-series:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #0284c7;
+}
+
+@keyframes nextEpisodePulse {
+    0%, 100% {
+        border-color: var(--accent-blue);
+        box-shadow: 4px 4px 0 #0284c7, 0 0 0 0 rgba(14, 165, 233, 0.45);
+    }
+    50% {
+        border-color: #7dd3fc;
+        box-shadow: 4px 4px 0 #0284c7, 0 0 0 5px rgba(14, 165, 233, 0);
+    }
+}
+
+.btn-download-series.is-next-episode {
+    border-color: var(--accent-blue);
+    animation: nextEpisodePulse 1.8s infinite ease-in-out;
 }
 
 /* --- Episode Tracker State (Sudah Diunduh/Ditonton) --- */
@@ -589,6 +638,18 @@ body.SwitchMode .button-share:hover {
 }
 
 /* Day Mode untuk Tracker */
+body.SwitchMode .btn-download-series {
+    box-shadow: 4px 4px 0 #cbd5e1;
+}
+
+body.SwitchMode .btn-download-series:hover {
+    box-shadow: 6px 6px 0 #0284c7;
+}
+
+body.SwitchMode .btn-download-series:active {
+    box-shadow: 1px 1px 0 #0284c7;
+}
+
 body.SwitchMode .btn-download-series.is-downloaded {
     background: #f0fdf4;
     border-color: #86efac;
@@ -609,18 +670,24 @@ body.SwitchMode .tracker-badge {
     border-radius: var(--radius-full);
     font-family: var(--font-heading);
     font-size: 1rem;
-    border: none;
+    border: 2px solid #38bdf8;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: all var(--transition-smooth);
+    box-shadow: 4px 4px 0 #0284c7;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease;
 }
 
 .btn-download:hover {
     background: #0284c7;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #0369a1;
+}
+
+.btn-download:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #0369a1;
 }
 
 .btn-download-trakteer {
@@ -630,18 +697,23 @@ body.SwitchMode .tracker-badge {
     border-radius: var(--radius-full);
     font-family: var(--font-heading);
     font-size: 0.95rem;
-    border: none;
+    border: 2px solid #f87171;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: all var(--transition-smooth);
-    box-shadow: 0 4px 14px rgba(224, 36, 36, 0.3);
+    box-shadow: 4px 4px 0 #991b1b;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease;
 }
 
 .btn-download-trakteer:hover {
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 8px 22px rgba(224, 36, 36, 0.5);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #7f1d1d;
+}
+
+.btn-download-trakteer:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #7f1d1d;
 }
 
 /* About Me Page */

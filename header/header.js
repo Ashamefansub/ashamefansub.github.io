@@ -31,6 +31,31 @@
             // Mark active nav link (Support exact match & sub-pages)
             const currentPath = window.location.pathname.toLowerCase();
             const navLinks = header.querySelectorAll(".nav-menu a");
+            const navMenu = header.querySelector(".nav-menu");
+
+            function updateNavScrollIndicator() {
+                if (!navMenu) return;
+                const isScrollable = navMenu.scrollWidth > navMenu.clientWidth + 2;
+                if (!isScrollable) {
+                    header.classList.remove("nav-can-scroll-right", "nav-can-scroll-left");
+                    return;
+                }
+                const atEnd = navMenu.scrollLeft + navMenu.clientWidth >= navMenu.scrollWidth - 2;
+                if (atEnd) {
+                    header.classList.remove("nav-can-scroll-right");
+                    header.classList.add("nav-can-scroll-left");
+                } else {
+                    header.classList.add("nav-can-scroll-right");
+                    header.classList.remove("nav-can-scroll-left");
+                }
+            }
+
+            if (navMenu) {
+                navMenu.addEventListener("scroll", updateNavScrollIndicator, { passive: true });
+                window.addEventListener("resize", updateNavScrollIndicator);
+                updateNavScrollIndicator();
+                setTimeout(updateNavScrollIndicator, 150);
+            }
             navLinks.forEach(link => {
                 const href = (link.getAttribute("href") || "").toLowerCase().replace(/^\//, '');
                 const cleanHref = href.replace(/\/index\.html$/, '');

@@ -2,6 +2,15 @@
    🌸 Ashame Fansub — Modern Minimalist Design System
    ======================================================== */
 
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.25s;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
 
 /* --- DESIGN TOKENS --- */
@@ -1580,6 +1589,43 @@ body.SwitchMode .isi-footer a:hover {
         display: none;
     }
 
+    @keyframes navScrollBlink {
+        0%, 100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.25;
+        }
+    }
+
+    header.nav-can-scroll-left::before,
+    header.nav-can-scroll-right::after {
+        content: "";
+        position: absolute;
+        top: auto;
+        bottom: 6px;
+        width: 10px;
+        height: 28px;
+        background: transparent;
+        pointer-events: none;
+        z-index: 10;
+        animation: navScrollBlink 1.3s ease-in-out infinite;
+    }
+
+    header.nav-can-scroll-left::before {
+        left: 6px;
+        border-left: 3px solid #812990;
+        border-bottom: 3px solid #812990;
+        border-radius: 0 0 0 12px;
+    }
+
+    header.nav-can-scroll-right::after {
+        right: 6px;
+        border-right: 3px solid #812990;
+        border-bottom: 3px solid #812990;
+        border-radius: 0 0 12px 0;
+    }
+
     .nav-menu a {
         font-size: 0.8rem;
         padding: 6px 12px;
@@ -2580,7 +2626,7 @@ body.SwitchMode .sakamichi-group-badge.badge-sakurazaka {
 
 .kotak-konten .card:hover,
 .kotak-konten-beranda .card:hover {
-    transform: translateY(-4px);
+    transform: perspective(800px) rotateX(3deg) rotateY(-3deg) translateY(-6px);
     box-shadow: none;
     border-color: transparent;
 }
@@ -2597,6 +2643,13 @@ body.SwitchMode .sakamichi-group-badge.badge-sakurazaka {
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     margin-bottom: 12px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.kotak-konten .card:hover .card-thumbnail-container,
+.kotak-konten-beranda .card:hover .card-thumbnail-container {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(14, 165, 233, 0.22);
 }
 
 .kotak-konten .card-thumbnail-container img,
