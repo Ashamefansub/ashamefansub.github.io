@@ -2,6 +2,8 @@
    🌸 Ashame Fansub — Modern Minimalist Design System
    ======================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
+
 @view-transition {
     navigation: auto;
 }
@@ -10,8 +12,6 @@
 ::view-transition-new(root) {
     animation-duration: 0.25s;
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
 
 /* --- DESIGN TOKENS --- */
 :root {
