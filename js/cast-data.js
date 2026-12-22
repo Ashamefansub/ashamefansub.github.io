@@ -46,6 +46,10 @@ window.CAST_DATA = {
         "Hashimoto Wataru",
         "Akitani Mone"
     ],
+    "french-on-ice-seiya-no-level-4": [
+        "Kawasaki Sakura",
+        "Murakami Kanako"
+    ],
     "honmei-janakya": [
         "Higuchi Hina",
         "Ikeda Masashi",
