@@ -38,7 +38,7 @@
     right: 24px;
     bottom: 94px;
     width: 340px;
-    height: 460px;
+    height: min(560px, calc(100vh - 180px));
     display: flex;
     flex-direction: column;
     overflow: hidden;

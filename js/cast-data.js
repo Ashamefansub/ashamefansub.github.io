@@ -371,6 +371,18 @@ window.CAST_DATA = {
         "Someya Toshiyuki",
         "Emi Kurara"
     ],
+    "watashi-ga-hitori-de-ikiteku-nante": [
+        "Yabuki Nako",
+        "Iijima Hiroki",
+        "Kudo Ayano",
+        "Aoyagi Takaya",
+        "Arai Atsushi",
+        "Fujita Masumi",
+        "Yonekura Reia",
+        "Sato Aiko",
+        "Shishido Miwako",
+        "Iwaki Kota"
+    ],
     "yakin-jiken": [
         "Minami Kotona",
         "Takezai Terunosuke",
