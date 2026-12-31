@@ -427,6 +427,7 @@ body.SwitchMode .theme-toggle-btn:hover {
    ======================================================== */
 .hero-spotlight {
     position: relative;
+    min-height: 360px;
     margin: 20px 0 40px;
     padding: 3.5px;
     border-radius: var(--radius-lg);
@@ -795,6 +796,7 @@ body.SwitchMode .hero-content::before {
    📊 FANSUB STATISTICS WIDGETS (Samping Kanan Layar)
    ======================================================== */
 #fansub-stats-box {
+    min-height: 48px;
     margin-left: auto;
     /* Mendorong container ke kanan */
 }

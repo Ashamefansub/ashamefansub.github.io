@@ -44,7 +44,7 @@
 
     <!-- Header Container (Dynamic Fetch) -->
     <div id="header"></div>
-    <script src="/header/header.js"></script>
+    <script src="/header/header.js" defer></script>
 
     <main class="main-wrapper">
         <h1 class="sr-only">Ashame Fansub — Subtitle Indonesia Drama &amp; Movie Jepang</h1>
@@ -104,13 +104,13 @@
             </div>
 
             <div class="kotak-konten-beranda" id="contentGrid"></div>
-            <script src="/js/render-katalog.js"></script>
+            <script src="/js/render-katalog.js" defer></script>
         </section>
 
     </main>
 
     <!-- Theme Switcher Script -->
-    <script src="/js/henshin-tema.js"></script>
+    <script src="/js/henshin-tema.js" defer></script>
 
     <!-- Interactive Category Filter & View Switcher Script -->
     <script>
@@ -245,8 +245,8 @@
         </form>
     </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="/js/chat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="/js/chat.js" defer></script>
     <script>
         (async function loadHeroSpotlight() {
             const hero = document.getElementById('hero-spotlight');
