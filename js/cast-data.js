@@ -181,6 +181,10 @@ window.CAST_DATA = {
         "Nobuhiro Masaki",
         "Kamio Fuju"
     ],
+    "kimi-ga-ichiban-shitai-koto": [
+        "Honda Kyoya",
+        "Narumi Riko"
+    ],
     "mame-to-mugi": [
         "Saito Asuka",
         "Tomita Miu",
